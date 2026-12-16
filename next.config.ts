@@ -1,15 +1,22 @@
 import type { NextConfig } from "next";
 
 const isProd = process.env.NODE_ENV === "production";
-const repoName = "hamin-dental-studio";
 
 const nextConfig: NextConfig = {
   output: "export",
+  basePath: isProd ? "/hamin-dental-studio" : "",
   trailingSlash: true,
   images: {
     unoptimized: true,
   },
-  basePath: isProd ? `/${repoName}` : "",
+  turbopack: {
+    rules: {
+      "*.css": {
+        loaders: ["@tailwindcss/turbopack"],
+        as: "*.css",
+      },
+    },
+  },
 };
 
 export default nextConfig;
